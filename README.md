@@ -108,7 +108,7 @@ evals/results/    Saved eval runs, as JSON and Markdown.
 data/             The sample corpus and its search indexes.
 scripts/          Command line tools, such as the eval runner.
 lib/ai/           The Kilo provider and the model list.
-docs/             Architecture, roadmap, and one write-up per phase.
+docs/             Architecture, roadmap, phase records and improvement reviews.
 ```
 
 See [docs/architecture.md](docs/architecture.md) for how the pieces fit and how to add a feature.
@@ -120,6 +120,15 @@ See [docs/architecture.md](docs/architecture.md) for how the pieces fit and how 
 - [Guide for AI agents](AGENTS.md)
 - [Running evals](docs/evals.md)
 - [Phases](docs/phases)
+
+## Documentation and contribution entry points
+
+- [Documentation index](docs/README.md) — start here to navigate the project.
+- [Architecture](docs/architecture.md) — module boundaries and runtime flow.
+- [Roadmap and progress](docs/roadmap.md) — phase status and outstanding work.
+- [Agent/contributor guide](AGENTS.md) — setup, conventions, commands and workflow.
+- [Phase documentation standard](docs/phases/DOCUMENTATION-STANDARD.md) — required paired documents.
+- [Retrospective reviews](docs/improvement-reviews/README.md) — findings from phases 0–6.
 
 ## Credits
 
