@@ -42,6 +42,14 @@ lib/
 docs/                   This folder.
 ```
 
+## Where to start when changing the system
+
+1. Read [the roadmap](roadmap.md) to identify the current phase and existing backlog.
+2. Read the relevant phase implementation record and [retrospective review register](improvement-reviews/README.md).
+3. Trace the actual caller and implementation in the source tree; documentation is a map, not a substitute for source.
+4. Read the relevant tests before changing behavior.
+5. Check [the agent/contributor guide](../AGENTS.md) for commands, constraints and workflow.
+
 ## How a message flows
 
 1. `features/chat/components/chat.tsx` sends the messages, the chosen model, the chosen prompt id, the knowledge base (none or the Kestrel help centre) and the history settings (strategy and the last summary) to `/api/chat` with `useChat`.
@@ -55,9 +63,9 @@ docs/                   This folder.
 2. `/search` sends the query, the strategy and the method to `/api/search`.
 3. The route loads the index file, embeds the query with the same model, and ranks every chunk by cosine similarity, or by BM25 for keyword search (`features/search/search.ts`).
 
-The chat uses the same index for RAG, with recursive chunks with headings, and the settings in `RAG_SETTINGS` (`features/rag/config.ts`): query planning, semantic search and reranking. `/search` shows semantic, keyword and hybrid results side by side.
+The chat uses the same index for RAG, with recursive chunks with headings, and the settings in `RAG_SETTINGS` (`features/rag/config.ts`): query planning, semantic search and reranking. `/search` shows semantic, keyword and hybrid results side by side. Hybrid search, HyDE and multi-query are implemented and evaluated but are not enabled in the active chat configuration.
 
-## Rules
+## Architectural rules
 
 - **Routes stay thin.** Files in `app/` wire things together. Logic lives in `features/` or `lib/`.
 - **One feature, one folder.** A feature keeps its components, server code, types and tests together in `features/<name>/`. Features import from `lib/` and `components/ui/`, not from each other's internals.
@@ -71,9 +79,19 @@ The chat uses the same index for RAG, with recursive chunks with headings, and t
 3. If it streams a new kind of part, add a component in `features/chat/components/parts/` and a case in `chat-message.tsx`.
 4. Add test cases for it to the eval set and run `pnpm eval` before and after, so the write-up can report measured results.
 5. Add unit tests next to the code, as `*.test.ts`, for any logic that does not call a model.
-6. Write it up in `docs/phases/`.
+6. Follow the [phase documentation standard](phases/DOCUMENTATION-STANDARD.md): maintain implementation and future-improvements documents.
 
 Because each feature connects at one place, turning it off is a one-line change, which makes it easy to find which feature caused a problem.
+
+## Documentation ownership
+
+- `docs/README.md` is the canonical navigation index.
+- `docs/phases/` records each phase's implementation and planned evolution.
+- `docs/improvement-reviews/` records retrospective findings against completed work.
+- `docs/roadmap.md` tracks phase status and cross-phase backlog.
+- `AGENTS.md` defines the contributor and AI-agent workflow.
+
+Update the relevant guide when architecture, workflow or phase status changes. Avoid duplicating the same detailed explanation across multiple files; link to its authoritative document.
 
 ## Environment
 
