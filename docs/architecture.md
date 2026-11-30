@@ -8,7 +8,7 @@ Ordan AI is one Next.js app. The code is split so that each AI concept lives in 
 app/
   api/chat/route.ts         The chat endpoint. Validates the request, calls the model, streams the reply.
   api/suggestions/route.ts Returns follow-up questions for a finished reply.
-  api/search/route.ts      Searches the Kestrel corpus, semantic or keyword.
+  api/search/route.ts      Searches the Kestrel corpus with semantic, keyword or hybrid ranking.
   chat/[id]/page.tsx       A saved chat, loaded from the browser's storage.
   search/page.tsx          The search page.
   compare/page.tsx         The compare page.
