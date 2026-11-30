@@ -1,27 +1,12 @@
-# Phase N: Title
+# Starting documentation for a phase
 
-**Status:** Planned | In progress | Done
+Use the paired-document structure described in [DOCUMENTATION-STANDARD.md](DOCUMENTATION-STANDARD.md).
 
-## Goal
+For a new phase, create:
 
-What this phase adds, and why it matters.
+- `phase-NN-short-name/implementation.md` from [IMPLEMENTATION-TEMPLATE.md](IMPLEMENTATION-TEMPLATE.md).
+- `phase-NN-short-name/future-improvements.md` from [FUTURE-IMPROVEMENTS-TEMPLATE.md](FUTURE-IMPROVEMENTS-TEMPLATE.md).
 
-## Concepts
+The implementation document starts as a plan and becomes the implementation record after the feature ships. The future-improvements document tracks justified post-V1 evolution.
 
-The ideas this phase covers, each explained in a few sentences.
-
-## What was built
-
-The files added or changed, and how the feature connects to the chat.
-
-## Results
-
-What was measured before and after with `pnpm eval`: passed cases, quality, tokens, latency and cost. Link the runs in `evals/results`.
-
-## What I learned
-
-What worked, what did not, and what to try next.
-
-## References
-
-Papers, docs and posts used.
+For historical phases that already have a useful flat write-up, keep it. Add a retrospective review under `docs/improvement-reviews/` and link it from the central index instead of rewriting the original account unnecessarily.
