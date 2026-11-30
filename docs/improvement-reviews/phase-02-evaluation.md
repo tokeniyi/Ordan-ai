@@ -21,7 +21,7 @@ The evaluation datasets, deterministic checks, judge rubric/schema, runner, resu
 - **Repeated runs and uncertainty.** The current phase reports single-run comparisons and explicitly notes that small differences may be noise. Add configurable repetitions and report dispersion or confidence intervals for stochastic model behavior.
 - **Dataset governance.** Version datasets and document why each case exists, what regression it protects against and whether it is part of tuning or held-out evaluation. Avoid repeatedly tuning prompts against the same final test set.
 - **Cache identity and invalidation.** Document the exact inputs included in each cache key and test invalidation when the model, prompt version, judge rubric, dataset or relevant execution settings change. Keep cached artifacts distinguishable from fresh provider results.
-- **Cost accounting.** Verify token-price tables and provider usage fields for each model. Mark unknown pricing as unknown rather than silently treating it as zero; distinguish free-tier observed cost from estimated production cost.
+- **Cost accounting.** In `features/evals/run.ts`, `costOf` returns `0` when `usage.raw.cost` is absent or not numeric. That makes unavailable cost indistinguishable from a genuine zero-cost call. Represent missing cost as unknown, and distinguish free-tier observed cost from estimated production cost.
 - **Failure reporting.** Keep rate limits, provider errors, malformed judge output and skipped cases separately visible in summaries so a partial run cannot be mistaken for a complete passing run.
 
 ### Future feature enhancements
