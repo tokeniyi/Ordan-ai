@@ -16,7 +16,7 @@ The prompt library and builder, prompt selection in chat/compare, structured fol
 
 ### Recommended improvements
 
-- **Explicit default prompt identity.** The prompt library documentation says the first entry is the default. Prefer an explicit `DEFAULT_PROMPT_ID` and test it, so reordering the registry cannot silently change product behavior.
+- **Explicit default prompt identity.** The prompt library documentation says the first entry is the default. The code exports `DEFAULT_PROMPT_ID`, but derives it from `PROMPTS[0].id`. Decouple the selected default from registry ordering and test that the intended prompt remains the default after reordering.
 - **Template validation.** Add tests for malformed/unresolved placeholders, repeated placeholders and unused variables. The current builder replaces recognized `{{name}}` placeholders and throws when a recognized variable has no value, but does not establish a complete validation contract for malformed template syntax.
 - **Suggestion model and cost policy.** `features/suggestions/generate.ts` uses `DEFAULT_MODEL` rather than the model selected for the main answer. Document this as intentional or pass an explicit model policy; add latency, failure and cost measurements for this extra call.
 - **Prompt-version traceability.** Ensure evaluation result records and any future persisted conversations retain the exact prompt ID and version used, not just a display label.
@@ -37,4 +37,4 @@ The prompt library and builder, prompt selection in chat/compare, structured fol
 
 ## Evidence and caveats
 
-The default-registry behavior is described in the phase write-up; the prompt builder and suggestion generator were inspected in the current source. This review does not claim a prompt editor or runtime prompt management exists.
+The current `features/prompts/index.ts` exports `DEFAULT_PROMPT_ID = PROMPTS[0].id`; the prompt builder and suggestion generator were inspected in the current source. This review does not claim a prompt editor or runtime prompt management exists.
