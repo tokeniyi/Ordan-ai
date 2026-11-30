@@ -14,14 +14,18 @@ Phases 0 to 6 are done. Phase 7 is next.
 | 3     | Conversation history   | Done        | Saving chats, a chat list, context window limits, trimming and summarizing old turns                             | Context, Checkpoint            |
 | 4     | NLP pipeline           | Done        | Tokenization, chunking strategies, embeddings, vector stores, semantic search                                    |                                |
 | 5     | Basic RAG              | Done        | Document ingestion, retrieval, grounding the answer in sources, citations, retrieval metrics (recall@k, MRR), faithfulness | Sources, Inline Citation |
-| 6     | Advanced RAG           | Done        | Hybrid search (keyword plus vector), reranking, query rewriting, HyDE, multi-query, contextual retrieval, deciding when to search | Chain of Thought               |
-| 7     | Cost and caching       | Next        | Token and cost tracking, prompt caching, semantic caching, latency budgets                                       | Context                        |
+| 6     | Advanced RAG           | Done        | Query planning, query rewriting, semantic search, reranking; hybrid search, HyDE and multi-query evaluated but not enabled in the chat | Chain of Thought               |
+| 7     | Cost and caching       | Next        | Request/step usage, cost and latency tracking, safe exact-match caching first; semantic caching evaluated later | Context                        |
 | 8     | Model routing          | Planned     | Routing by task difficulty, fallbacks, comparing an own router with Kilo's auto models                           | Model Selector                 |
 | 9     | Tools and agents       | Planned     | Tool calling, human approval, multi-step loops, planning                                                         | Tool, Confirmation, Plan, Task |
 | 10    | Memory                 | Planned     | Short-term summaries, long-term user memory, deciding what to remember and when to recall it                     |                                |
 | 11    | Multi-agent systems    | Planned     | Orchestrator and subagents, handoffs, agentic RAG                                                                | Subagent, Queue                |
 
 Evaluation was moved forward to phase 2, so every later phase can report measured results. Each later phase adds the test cases and metrics it needs to the eval framework.
+
+## Retrospective reviews
+
+Completed phases 0–6 have been reviewed against their original PRs, changed files, current implementation and existing write-ups. Findings are classified as necessary corrections, recommended improvements or future feature enhancements. See the [review register](improvement-reviews/README.md). These are proposals; they are not automatically scheduled or implemented.
 
 ## What is done
 
@@ -67,7 +71,7 @@ Result: plan and rerank raised retrieval MRR from 0.705 to 0.863 and recall@4 fr
 
 ### Phase 7: Cost and caching
 
-Phase 6 added a model call before every Kestrel answer, about 3 seconds at the median on the free model, so the cost and latency of each step now matter. Track tokens, cost and time per step of a request, cache the planner's and the answer's calls, and try a semantic cache for repeated questions. The retrieval steps in the message metadata are a starting point for per-step timing.
+Phase 6 added a synchronous model call before each Kestrel answer, so request-level and per-step cost/latency now matter. The V1 plan starts with typed usage/timing records, versioned pricing, and a bounded exact-match cache for safe deterministic work. Semantic answer caching is explicitly deferred until privacy, freshness, false-hit risk and held-out evaluation are defined. See the [Phase 7 implementation plan](phases/phase-07-cost-and-caching/implementation.md) and [future improvements](phases/phase-07-cost-and-caching/future-improvements.md).
 
 ### Phases 8 to 11
 

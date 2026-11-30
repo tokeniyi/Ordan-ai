@@ -16,15 +16,18 @@ Ordan AI is a learning playground for AI engineering. The chat is the test bench
 
 - Read `docs/architecture.md` before adding code. Features live in `features/<name>/`, routes in `app/` stay thin, and every model call goes through `lib/ai/provider.ts`.
 - All AI UI comes from shadcn/ui and its AI Elements patterns (https://ui.shadcn.com/docs/ai-elements). Add components with `npx shadcn@latest add <name>`; do not hand-write files in `components/ui/`.
-- Each phase ends with a write-up in `docs/phases/`, started from `docs/phases/TEMPLATE.md`.
+- Every new phase maintains paired documents: `docs/phases/phase-NN-*/implementation.md` and `future-improvements.md`. Follow `docs/phases/DOCUMENTATION-STANDARD.md` and its templates. Historical phase write-ups remain intact; use `docs/improvement-reviews/` for retrospective findings.
 - Measure changes that affect answers with `pnpm eval` before and after (see `docs/evals.md`), and report the numbers in the phase write-up. Run `pnpm test` for logic that does not call a model.
 
 ## Where to start
 
-1. `docs/roadmap.md`: what is done, what each phase measured, what is next, and the backlog.
-2. `docs/architecture.md`: the layout, how a message flows, and how to add a feature.
-3. The latest write-up in `docs/phases/`: the most recent decisions and their reasons.
-4. `docs/evals.md`: how answers are measured.
+1. `docs/README.md`: documentation index and navigation map.
+2. `docs/roadmap.md`: phase status, measured outcomes, current phase and backlog.
+3. `docs/architecture.md`: module boundaries, runtime flows and integration points.
+4. `docs/phases/`: read the relevant implementation record and future-improvements document.
+5. `docs/improvement-reviews/README.md`: known retrospective findings for completed phases.
+6. `docs/evals.md`: evaluation commands, datasets and metric definitions.
+7. Inspect the current source and tests before making a change; docs are navigation aids, not a substitute for code.
 
 ## Commands
 
@@ -50,8 +53,17 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, the build and 
 3. **Build.** Put the logic in `features/<name>/` as plain functions that take their model calls as arguments, so they can be unit tested with fakes. Connect the feature in one place, usually `app/api/chat/route.ts`.
 4. **Test.** Unit tests next to the code as `*.test.ts`. Browser tests in `e2e/` for anything a user clicks, with the model mocked by `e2e/mock-model.ts`.
 5. **Measure after.** Run `pnpm eval` again and commit the files in `evals/results/`.
-6. **Write up.** Copy `docs/phases/TEMPLATE.md`. Report the numbers, link the runs, and say what did not work. Update `docs/roadmap.md` (status, summary, backlog), `docs/README.md`, `docs/architecture.md` and the README's feature list.
-7. **Ship.** Commit in logical steps, open a pull request with the results table, and make sure CI is green.
+6. **Write up.** Follow `docs/phases/DOCUMENTATION-STANDARD.md`. Create/update both `implementation.md` and `future-improvements.md`. Record actual code paths, contracts, tests, exact evaluation run IDs, limitations and evidence. Keep proposed behavior clearly separate from shipped behavior. Update `docs/roadmap.md`, `docs/README.md`, `docs/architecture.md` and the README's feature list when affected.
+7. **Ship.** Commit in logical steps, open a pull request with scope, decisions, results and tests, and make sure CI is green. Never merge unless the repository owner asks.
+
+## Documentation and agent handoff
+
+- Treat `docs/README.md` as the canonical navigation entry point.
+- Before changing a feature, locate its phase implementation record, review findings, source modules, callers and tests.
+- When a phase is planned, document its V1 strategy and non-goals before coding. Keep later ideas in `future-improvements.md` rather than expanding V1 without approval.
+- Use relative links and exact repository paths. Update the index when adding or moving documents.
+- Record commands actually executed and their outcomes; never claim a test, build, benchmark or security check passed unless it was run.
+- If code and docs disagree, verify the source and tests, then correct the docs or raise a finding. Do not assume the docs are authoritative for runtime behavior.
 
 ## Conventions
 
