@@ -100,7 +100,7 @@ features/         One folder per feature. Each can be built and tested alone.
   chat/           The chat UI and its message parts.
   history/        Saved chats and fitting the history into a token budget.
   prompts/        The versioned prompt library.
-  search/         Chunking, embeddings, vector and keyword search.
+  search/         Chunking, embeddings, vector, keyword and hybrid search, reranking.
   suggestions/    Follow-up questions after each reply.
   compare/        Side-by-side prompt comparison.
   evals/          Test sets, scoring and the results page.
